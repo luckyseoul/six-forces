@@ -1,0 +1,14 @@
+Crossings of p = 0 for 0 < t <= 1400 from (x, y, p, v) = (0, 1, 1, 0)
+method       tol crossings  max |I5 - 7/12|  max section residual
+DOP853     1e-09       451          1.5e-07               3.0e-07
+DOP853     1e-12       453          1.3e-10               2.5e-10
+LSODA      1e-09       463          6.0e-07               1.2e-06
+LSODA      1e-12       457          1.6e-10               3.3e-10
+Radau      1e-09       455          2.3e-09               4.6e-09
+RK45       1e-10       464          6.4e-08               1.3e-07
+Range of counts: 451 to 464.  The count depends on the integrator;
+the section curve does not: every crossing satisfies the I5 formula to the integration accuracy.
+
+Figure: DOP853, rtol = atol = 1e-12: 453 crossings, 229 with v > 0, 224 with v < 0
+Region: |x| <= 1.600505, y in [-1.235931, 1.377242]
+Wrote section-data.tex

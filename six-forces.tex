@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage{caption}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{rust}{HTML}{A24920}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.6em}
+\newcommand{\head}[1]{\par\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+
+\newtcolorbox{thm}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+
+\newcommand{\runpart}{First integrals}
+\setlength{\headheight}{15.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Curl forces}\quad\runpart}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 13 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\input{section-data.tex}
+
+\begin{document}
+
+{\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Global meromorphic first integrals of\\ Berry's six planar forces\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}In 2025 Berry used numerical sections to compare six planar systems. For the fifth he reported evidence of a first integral and asked for its formula. A positive diagonal mass matrix gives it directly, as the criterion of Berry and Shukla for Hamiltonian curl forces predicts. We determine the maximum number of functionally independent, single-valued meromorphic first integrals on complex phase space for all six systems. The counts are $2,1,1,1,1,0$. In particular, the second system, which Berry presented as an integrable Hamiltonian curl force, has no second independent integral in this class. Many of its bounded orbits are numerically chaotic, although the trajectory in Berry's plots looks regular.
+
+\head{The six systems}
+Positions are $(x,y)$ and velocities $(p,v)$. Use $\dot x=p$, $\dot y=v$ and $(\dot p,\dot v)=F_j(x,y)$ with the numbering of [1, equations (5), (9), (12), (14), (16), (17)]. Write $E_x=p^2/2+x^4/4$, $E_y=v^2/2+y^4/4$, $L_a=E_x-E_y+xy^2-ax^2y$ and $G=(-x^3,-y^3)$.
+
+\begin{thm}
+\lab{Theorem 1.}The displayed integrals form a maximal independent set of global meromorphic first integrals for each system. The last column gives its size.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$j$ & $F_j-G$ & First integrals & Number\\
+\midrule
+1 & $(0,0)$ & $E_x$, $E_y$ & \hfill 2\\
+2 & $(2xy-y^2,\ 2xy-x^2)$ & $L_1$ & \hfill 1\\
+3 & $(4xy-y^2,\ 2xy-2x^2-y^3)$ & $L_2-y^4/4$ & \hfill 1\\
+4 & $(xy,0)$ & $E_y$ & \hfill 1\\
+5 & $(xy,x^2/3)$ & $E_y+(2E_x-x^2y)/3$ & \hfill 1\\
+6 & $(xy,x^3/2)$ & none nonconstant & \hfill 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+A global meromorphic first integral is a meromorphic function on $\mathbb C^4$ annihilated by the vector field. Independence means the wedge of the differentials is not identically zero. This includes polynomial and rational integrals. Additional functions on a restricted real domain or a single energy surface are possible.
+
+\head{The missing invariant of the fifth system}
+For $F_5$, multiplication by $M=\operatorname{diag}(2,3)$ gives
+\[
+MF_5=-\nabla U,\qquad U=x^4/2+3y^4/4-x^2y.
+\]
+Thus canonical momenta $(2p,3v)$ give a positive kinetic energy. Dividing the total energy by three gives
+\[
+\boxed{I_5=\tfrac13p^2+\tfrac12v^2+\tfrac16x^4+\tfrac14y^4-\tfrac13x^2y.}
+\]
+Indeed $\dot E_y=vx^2/3$ and $d(2E_x-x^2y)/dt=-vx^2$. For Berry's initial data $(0,1,1,0)$ we have $I_5=7/12$. Since $U=\frac12(x^2-y)^2+\frac34y^4-\frac12y^2$ is bounded below and proper, the real level sets of $I_5$ are compact.
+
+This is a case of the criterion of Berry and Shukla [3, equation (2.6)]. A force comes from $H=\frac12\alpha p_x^2+\beta p_xp_y+\frac12\gamma p_y^2+U$ with constant coefficients exactly when $\beta(\partial_xF_x-\partial_yF_y)-\alpha\partial_xF_y+\gamma\partial_yF_x=0$. For $F_5$ this holds with $(\alpha,\beta,\gamma)=(1/2,0,1/3)$. Berry tested only the indefinite kinetic energy $\frac12(p_x^2-p_y^2)$ [1, equation (10)], so he described $F_5$ as not of Hamiltonian type, although its curl is $-x/3$. Yip and Cheung [2] give the general characterisation. The same criterion forces $\beta=\gamma=0$ for $F_4$, a singular matrix, and $\alpha=\beta=\gamma=0$ for $F_6$. Neither has a Hamiltonian of this form with invertible kinetic matrix.
+
+\head{Method and prior work}
+We use complex continuation in the spirit of Ziglin [4]. Morales-Ruiz, Ramis and Sim\'o [5] treat the corresponding obstructions from higher variational equations. An invariant plane controls $F_4$--$F_6$. For $F_2,F_3$ we instead compare return maps about four poles of an elliptic function.
+
+\section{The normal equation for the last three forces}
+Consider
+\begin{equation}
+x''=-x^3+xy,\qquad y''=-y^3+g(x),\qquad g=0,\ x^2/3,\ x^3/2.
+\end{equation}
+On $x=p=0$, $E=E_y$ is constant. For $E\ne0$, complete the smooth curve
+\[
+\Gamma_E:\qquad v^2=2E-y^4/2
+\]
+by its two points at infinity. The double cover of the $y$-sphere branches at four simple roots, giving genus one. The differential $dt=dy/v$ is holomorphic and nowhere zero on this compact surface. At the two added points $y$ has simple poles. The normal equation is
+\begin{equation}
+\dot\xi=\eta,\qquad \dot\eta=y(t)\xi.
+\end{equation}
+
+\lab{Lemma 2.}Continuation of (2) along loops in the affine curve preserves no nonempty finite set of complex lines in its two-dimensional solution space.
+
+\lab{Proof.}At either pole, take $t=0$ as local origin and write $y=A/t+O(1)$, $A\ne0$. The regular singular equation $\xi''=y\xi$ has a solution $\xi_1=t+(A/2)t^2+O(t^3)$ by the Frobenius recurrence. Reduction of order gives $\xi_2=\xi_1\int\xi_1^{-2}\,dt$. The integrand equals $t^{-2}-A/t+O(1)$. Thus the local monodromy is a nonidentity unipotent with exactly one fixed line, that of $\xi_1$. Every other projective orbit under its powers is infinite.
+
+Any finite invariant set would therefore consist of a single line preserved by all loops. A solution spanning it has scalar continuation, so $d\xi/\xi$ is a single-valued differential. At ordinary points solutions are holomorphic, and at both missing points this solution is proportional to the local vanishing solution. Thus $d\xi/\xi$ extends meromorphically to the compact curve with residue one at each added point and only positive residues elsewhere at its poles. This contradicts the residue theorem.\hfill$\square$
+
+\head{Leading terms of a meromorphic first integral}
+For a nonzero meromorphic integral $I$, expand $I(\lambda x,\lambda p,y,v)$ in powers of $\lambda$ at zero, writing the arguments in the order $(x,p,y,v)$. Locally this is division of two convergent series. Its first term $\lambda^jh_j$ has integral degree $j$, possibly negative, and $h_j$ is rational homogeneous of degree $j$ in $(x,p)$ with meromorphic coefficients on the base. The coefficients agree by uniqueness wherever charts overlap. We work on generic nonzero energy curves, avoiding coefficient poles along continuation paths.
+
+The operator preserving normal degree in (1) is
+\[
+L=v\partial_y-y^3\partial_v+p\partial_x+yx\partial_p.
+\]
+The remaining terms $-x^3\partial_p+g(x)\partial_v$ raise it. Hence $Lh_j=0$. If $h_j$ depends on $(x,p)$, its zero or pole lines on a generic fiber form a nonempty finite set permuted by the monodromy of (2). This follows by factoring the numerator and denominator of the reduced homogeneous fraction into linear forms. Loops may be deformed around any additional isolated coefficient singularities. Lemma 2 excludes this possibility.
+
+Thus $j=0$ and $h_0=f(E)$, since the base flow spans each connected affine energy curve. The dependence is meromorphic locally in $E$ by a transverse section. If $f$ is constant, subtraction and repetition would give a forbidden positive leading degree unless $I$ is constant. The next step depends on the order of the coupling $g$.
+
+\section{A cubic obstruction and the observed surface}
+For $F_4,F_5$ the displayed integrals restrict to $E$ on the invariant plane. Denote the appropriate one by $J$. Subtract $f(J)$ from $I$ near a generic base energy. Any nonzero difference has positive leading degree and is impossible by Lemma 2. This argument takes place over a small disk of regular energy values, with $f$ chosen on that disk. The coefficients along each entire affine fiber are still single-valued. Hence $dI\wedge dJ=0$ locally and therefore on $\mathbb C^4$ by the identity theorem.
+
+\head{The sixth force}
+Suppose $F_6$ has a nonconstant meromorphic integral. Choose a generic energy with $f'(E)\ne0$. The normal terms of degrees one and two vanish by the homogeneous argument. At degree three we obtain
+\begin{equation}
+Lh_3=-c\,vx^3,\qquad c=f'(E)/2\ne0.
+\end{equation}
+The term $-x^3\partial_p$ raises normal degree by two and $g(x)\partial_v$ by the degree of $g$, so at degree three the only contribution is $g(x)\partial_vf(E)$ with $g=x^3/2$, which gives the right side. The term $-x^3\partial_p$ kills $h_0$.
+
+\lab{First, $h_3$ must be polynomial in $(x,p)$.}Along any path, variation of (3) along (2) changes the transported rational function by a homogeneous cubic polynomial, obtained by integrating the right side. Addition of a polynomial cannot change the pole lines of a reduced rational function. A pole line would therefore give a finite invariant set, contrary to Lemma 2.
+
+\lab{Next, put $k=h_3+cyx^3$.}On the curve this polynomial satisfies
+\begin{equation}
+\partial_tk+p\partial_xk+yx\partial_pk=3c\,yx^2p.
+\end{equation}
+Its four coefficients satisfy a linear system with holomorphic coefficients at ordinary points, so they have no poles there. At either point at infinity the system has only a simple pole, including the inhomogeneous term. A single-valued solution has at most polynomial growth there. Indeed, adjoin a constant component and integrate the norm bound $C/|t|$ radially from a fixed small circle. The resulting uniform bound $O(|t|^{-C})$ rules out an essential singularity.
+
+A pole of order $\ell>0$ would have leading coefficient polynomial $k_{-\ell}$ satisfying $(-\ell\,\mathrm{Id}+Ax\partial_p)k_{-\ell}=0$. This operator is invertible by nilpotence of $x\partial_p$ on cubics. Hence all coefficients are holomorphic on a compact curve and are constant. Comparing the constant and $y$ terms in (4) yields $\partial_xk=0$ and $x\partial_pk=3cx^2p$, which are incompatible. This proves the assertion for $F_6$.\hfill$\square$
+
+\head{Why the two couplings differ}
+For $g=cx^2$, equation (3) has a quadratic analogue solved by $c(p^2-yx^2)$, since $L(p^2-yx^2)=-vx^2$. Adding $cx^4/2$ then accounts for the nonlinear term in (1). The resulting exact integral $E_y+c(2E_x-x^2y)$ includes both $F_4$ and $F_5$. In (4), the extra factor of $x$ makes the same cancellation impossible for $F_6$.
+
+\vspace{0.4em}
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[x=1.72cm,y=1.72cm]
+  \fill[boxbg] plot coordinates {\sectionregion} -- cycle;
+  \draw[teal,line width=0.6pt] plot coordinates {\sectionregion} -- cycle;
+  \draw[pale,->,line width=0.4pt] (-1.75,0) -- (1.8,0) node[right,font=\footnotesize,text=teal] {$x$};
+  \draw[pale,->,line width=0.4pt] (0,-1.35) -- (0,1.55) node[above,font=\footnotesize,text=teal] {$y$};
+  \fill[teal] plot[only marks,mark=*,mark size=0.5pt,mark options={draw=teal,fill=teal}] coordinates {\sectionplus};
+  \fill[rust] plot[only marks,mark=*,mark size=0.5pt,mark options={draw=rust,fill=rust}] coordinates {\sectionminus};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\small\label{pg:section}\textcolor{teal}{\textbf{The fifth force, at $p=0$.}} The invariant gives the section explicitly for Berry's initial data,
+\[
+v^2=7/6-y^4/2-x^4/3+2x^2y/3.
+\]
+The shaded region is its projection onto $(x,y)$. The dots mark the crossings of one integration up to $t=1400$, with the two signs of $v$ in different colors. The number of crossings depends on the integrator, between 451 and 464 for the settings in \texttt{plot.py}, but every crossing lies on the section within the integration error. The boundary follows directly from $I_5$.
+\end{minipage}
+
+\section{Four loops for the coupled Hamiltonians}
+Felski and Fring [6] report failure of a Painlev\'e test for $F_2$ and do not address $F_5$. We give a separate obstruction to a second global meromorphic integral that also applies to $F_3$.
+
+\lab{The count for $F_2$ contradicts Berry's heading.}Berry presents $F_2$ under the heading ``Integrable Hamiltonian curl force'' and suggests looking for a second polynomial invariant [1, \S3]. Theorem 1 shows that $F_2$ has no second independent global meromorphic integral, polynomial or not, so it is not integrable in this sense. Numerics agree. For 54 orbits started on $x=0$, all bounded, the largest Lyapunov exponent to $T=3000$ is at most $0.013$ on 27 of them, mostly near the regular level $0.002$, and between $0.057$ and $0.17$ on the other 27. For example $(y,v_x,v_y)=(0.5,1,0)$ gives $0.088$. Berry's initial data give $0.0024$ and lie in a regular region, which is why his section looks regular.
+
+In canonical coordinates $(x,p,y,q)$ with $q=-v$, the systems $F_2,F_3$ have Hamiltonian
+\begin{equation}
+H_\epsilon=\tfrac12p^2+\tfrac14x^4-\tfrac12q^2-\tfrac b4y^4+\epsilon V,\qquad V=xy^2-ax^2y,
+\end{equation}
+at $\epsilon=1$, with $(a,b)=(1,1),(2,2)$ respectively. To reach large energies set the original positions equal to $(x,y)/\epsilon$, the momenta to $(p,q)/\epsilon^2$, and the original time to $\epsilon t$. This gives (5) in time $t$ and sends original energy $\epsilon^{-4}$ to energy one.
+
+Work on the transverse section $x=0$, $p=+\sqrt{2+q^2+by^4/2}$ near $(y,q)=(0,0)$, with area form $dy\wedge dq$. At $\epsilon=0$ and the center, the $x$ solution $x_0$ has energy one, $x_0(0)=0$, $x_0'(0)=\sqrt2$. It is an elliptic function with real half-period $h$ satisfying $x_0(t+h)=-x_0(t)$. Indeed it is a translate of $\sqrt2\operatorname{cn}(\sqrt2\,t,1/\sqrt2)$ [7]. Choose four poles $t_j=t_0+jh$, $0\le j\le3$. The Laurent expansions have the form
+\[
+x_0(t)=A_j/(t-t_j)+O(t-t_j),\qquad A_j=(-1)^jA,\qquad A^2=-2.
+\]
+The residue and missing constant term follow by substitution in $x_0''=-x_0^3$.
+
+\head{Return maps}
+Choose four fixed based loops in the complex time plane from time zero, each encircling just its designated pole once positively. At zero parameter continuation along each loop gives the identity on a full neighborhood of the section center. The $x$ motion remains elliptic with nearby poles and the small $y$ motion is regular over all four paths and their interiors. Analytic dependence along the compact paths gives holomorphic end maps for all small $\epsilon$ on a common neighborhood. Project each endpoint back to the section by a small further flow time, possible since $p\ne0$. Denote the resulting local maps by $M_j$.
+
+These maps preserve every single-valued meromorphic integral and preserve section area. Hamiltonian flow is symplectic along each path, and varying the final projection time adds a multiple of the flow vector, in the kernel of the restricted two-form on the energy surface.
+
+\head{First variation}
+If $\Phi_t$ denotes the unperturbed flow, then
+\[
+M_j=\mathrm{id}+\epsilon X_{G_j}+O(\epsilon^2),\qquad G_j=\oint_{\gamma_j}V\circ\Phi_t\,dt\,\Big|_{\text{section}}.
+\]
+Here $X_{G_j}$ is the section Hamiltonian vector field. Throughout, the Poisson bracket on the section is $\{f,g\}=f_yg_q-f_qg_y$ and $X_G=G_q\partial_y-G_y\partial_q$, so that $X_Gf=\{f,G\}$. To see the formula, differentiate the perturbed flow at zero parameter and apply $(D\Phi_t)^{-1}$ to the variation along the solution. Its derivative is $X_V\circ\Phi_t$ by symplecticity. Integrate around the loop and pair with section tangents. The unperturbed end map is the identity, and the final time correction pairs to zero.
+
+Write $O_k$ for terms of total degree at least $k$ in $(y,q)$. The initial $x$ energy changes by $O_2$, so the pole time changes by $O_2$ and the residue is unchanged. Along the unperturbed flow $y(t)=y-tq+O_3$ and $y'(t)=-q+O_3$. Taking residues gives
+\begin{equation}
+G_j/(2\pi i)=A_j(y-t_jq)^2+aA_j^2q+O_3.
+\end{equation}
+Indeed the residue of $x^2y$ is $A_j^2$ times the time derivative of $y$ at the shifted pole. The linear term in (6) is the same for all four loops.
+
+\section{Why a second integral cannot persist}
+\lab{Three independent quadratic terms.}Start with the three maps $M_jM_0^{-1}$, $j=1,2,3$. By (6) their first variations vanish at the origin and the quadratic parts of their Hamiltonians, divided by $2\pi iA$, are
+\[
+Q_j=(-1)^j(y-t_jq)^2-(y-t_0q)^2.
+\]
+Their coefficient matrix in $(y^2,yq,q^2)$ has determinant $-32h^3$. Thus they span the binary quadratics. The Poisson bracket takes the three cyclic pairs of any such basis to another basis. Indeed it induces an isomorphism from the exterior square, since $\{y^2,yq\}=2y^2$, $\{yq,q^2\}=2q^2$ and $\{q^2,y^2\}=-4yq$.
+
+\lab{A shortcut for rational integrals.}A rational integral restricted to these scaled sections depends rationally on $\epsilon$, with meromorphic coefficients in $(y,q)$. Its first nonconstant Laurent coefficient would be annihilated by each first variation, by expanding the invariance identities. These fields span the tangent plane generically, since their linear parts span the Hamiltonian fields of all quadratics. Thus that coefficient is constant, a contradiction. A global meromorphic integral may have an essential singularity at $\epsilon=0$, so we give a different argument for this class.
+
+\head{Constructing smaller return maps}
+Replace each triple $(f,g,k)$ by $([f,g],[g,k],[k,f])$ with $[f,g]=fgf^{-1}g^{-1}$. For maps $\mathrm{id}+\epsilon^mU+O(\epsilon^{m+1})$ and $\mathrm{id}+\epsilon^mV+O(\epsilon^{m+1})$, the first possible term of their commutator is $\pm\epsilon^{2m}[U,V]$, by composition. Here $[U,V]$ denotes the Lie bracket. The sign depends on the commutator convention and is immaterial.
+
+Hamiltonian vector fields bracket to the field of the Poisson bracket up to sign. The leading fields vanish at the origin, so the quadratic terms of their Hamiltonians bracket without interference from higher terms. Inductively the triple of leading Hamiltonians has independent quadratic parts at every level. Every map at level $n$ therefore has a nonzero variation at order $2^n$, beginning with level zero. No assumption that the actual maps fix the origin is needed.
+
+\lab{A common domain.}We give the estimate behind the small-commutator argument of Ghys [8]. Suppose the three maps and their inverses are within $\delta$ of the identity on a bidisk of radius $R$ in the sup norm. Shrink the radius by $\sigma$ with $\delta<\sigma/8$. Each commutator and its inverse are defined there and within $8\delta^2/\sigma$ of the identity. Indeed, at the point reached after the two inverse maps compare $fg$ and $gf$. For $f=\mathrm{id}+u$, $g=\mathrm{id}+v$, the difference is
+\[
+u(z+v(z))-u(z)-v(z+u(z))+v(z).
+\]
+All evaluation segments have margin at least $\sigma/2$. Cauchy's estimate gives operator norms at most $4\delta/\sigma$ for both derivatives. Reversing the pair gives the inverse estimate.
+
+Take $\sigma_n=R\,2^{-n-2}$ at level $n$. By shrinking the initial parameter disk we have $\delta_0/\sigma_0<1/32$. Then $\delta_{n+1}/\sigma_{n+1}\le16(\delta_n/\sigma_n)^2$. Thus all maps are holomorphic in the same parameter disk and tend uniformly to the identity on the bidisk of radius $R/2$. Their local inverses are the reversed words. For each word some Taylor coefficient of its displacement is a nonzero holomorphic function of $\epsilon$ by the variation calculation. Outside a countable exceptional set, no word at any level is the identity.
+
+\head{Contradiction on a regular section}
+A second independent global meromorphic integral would restrict to a nonconstant meromorphic function $I$ on the section for some such parameter. Indeed the scaling in (5), with the parameter varying over an open set away from zero, sweeps out an open subset of the original transversal $x=0$. Energy $\epsilon^{-4}$ is a local parameter, and flowing that transversal gives an open subset of phase space. The integral cannot have a pole on the entire transversal, by invariance. Independence therefore gives a regular point with nonzero section differential and this persists for an open set of parameters. Choose one outside the exceptional set.
+
+\section{Completion and scope}
+Near a regular point of $I$ use holomorphic coordinates $(I,\theta)$ with area form $dI\wedge d\theta$. For example, complete $I$ to local coordinates $(I,s)$, write the area form as $a(I,s)\,dI\wedge ds$ and integrate $\partial_s\theta=a$. On a smaller coordinate box, all sufficiently late maps and their inverses stay in this chart. Since they preserve $I$ and area, each has the form
+\[
+(I,\theta)\longmapsto(I,\theta+c(I)).
+\]
+They commute wherever the compositions stay in the box. On a smaller open set all four factors of each late commutator do so by uniform convergence. Thus the next triple consists of identities there, and hence on the common bidisk by holomorphic continuation. This contradicts the choice of $\epsilon$ and proves the upper bounds for $F_2,F_3$.
+
+\head{The uncoupled system}
+For $F_1$, generic real initial conditions with positive $E_x,E_y$ lie on a product of two periodic curves. The periods are proportional to $E_x^{-1/4}$ and $E_y^{-1/4}$ by scaling. Irrational period ratios are dense in the positive energy quadrant and give dense trajectories on the corresponding real tori.
+
+Let $J$ be a meromorphic integral. Its polar set is a proper analytic subset, so a generic such torus is not contained in it. On such a torus choose any point where $J$ is regular. The integral has the same value at every regular point on its trajectory, by continuation along the flow. Density and continuity then give constancy on the regular part of the torus. Thus $dJ\wedge dE_x\wedge dE_y=0$ there. By density this holds throughout a real open set of regular points and therefore identically by analytic continuation. This proves the remaining upper bound and completes Theorem 1.\hfill$\square$
+
+\begin{thm}
+\lab{Scope.}The fifth force has an explicit positive kinetic energy and one independent global integral. The second has no second independent integral in the stated class, contrary to its description as integrable in [1]. The sixth has no nonconstant one. None of these conclusions by itself decides whether a particular real trajectory is chaotic, dense, or quasiperiodic.
+\end{thm}
+
+\head{Reproducibility}
+The accompanying \texttt{check.py} (sympy) verifies the table and Berry's curls, the displayed first integrals, the multiplier calculation and the criterion of [3] for $F_4$--$F_6$, the pole residues, (6), the determinant and the three brackets. The nonexistence proofs are analytic. The script \texttt{plot.py} (numpy, scipy) generates the section on page~\pageref{pg:section} directly from the equations in [1] and lists the crossing counts for six integrator settings. The script \texttt{lyapunov.py} computes the exponents quoted in \S3. The outputs and SHA-256 digests accompany the scripts in the repository \href{https://github.com/luckyseoul/six-forces}{\nolinkurl{github.com/luckyseoul/six-forces}}, archived at \doi{10.5281/zenodo.25142980}.
+
+\head{References}
+{\small
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\leftmargin}{1.6em}
+\item[{[1]}] M.~V. Berry, Six illustrations of curl force dynamics. \emph{Eur. J. Phys.} \textbf{46} (2025), 065003. \doi{10.1088/1361-6404/ae11e1}.
+\item[{[2]}] F. Yip and A.~C.~H. Cheung, General characterisation of Hamiltonians generating velocity-independent forces. \emph{J. Phys. A: Math. Theor.} \textbf{57} (2024), 275203. \doi{10.1088/1751-8121/ad5124}.
+\item[{[3]}] M.~V. Berry and P. Shukla, Hamiltonian curl forces. \emph{Proc. R. Soc. A} \textbf{471} (2015), 20150002. \doi{10.1098/rspa.2015.0002}.
+\item[{[4]}] S.~L. Ziglin, Branching of solutions and nonexistence of first integrals in Hamiltonian mechanics.~I. \emph{Funct. Anal. Appl.} \textbf{16} (1982), 181--189. \doi{10.1007/BF01081586}.
+\item[{[5]}] J.~J. Morales-Ruiz, J.-P. Ramis and C. Sim\'o, Integrability of Hamiltonian systems and differential Galois groups of higher variational equations. \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} \textbf{40} (2007), 845--884. \doi{10.1016/j.ansens.2007.09.002}.
+\item[{[6]}] A. Felski and A. Fring, Integrable curl-force Hamiltonians: bi-Hamiltonian structure, separability, and periodic orbits. arXiv:2608.05952 (2026). \doi{10.48550/arXiv.2608.05952}.
+\item[{[7]}] NIST Digital Library of Mathematical Functions, \S22.4 and equation (22.13.14), Jacobian elliptic functions.
+\item[{[8]}] \'E. Ghys, Sur les groupes engendr\'es par des diff\'eomorphismes proches de l'identit\'e. \emph{Bol. Soc. Brasil. Mat.} \textbf{24} (1993), 137--178. \doi{10.1007/BF01237675}.
+\end{enumerate}}
+
+\vspace{0.4em}
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
+\end{document}
