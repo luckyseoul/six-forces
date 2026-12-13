@@ -1,6 +1,6 @@
 # Six-forces note: changes from the first draft (13 December 2026)
 
-The note now names its repository (github.com/luckyseoul/six-forces) and its reserved DOI (10.5281/zenodo.25142980).
+The note now names its repository (github.com/luckyseoul/six-forces) and its Zenodo record, published under DOI 10.5281/zenodo.25142980.
 
 ## Required fixes
 
